@@ -1,0 +1,18 @@
+name: أورادنا – update the installed app
+
+# Pushing to this branch sends the newest code and pages to every Android phone that has the
+# app (installed from the download link), with no new install file. Phones get it the next time
+# the app opens. Changes to native parts (new permissions, new native modules) still need a build.
+on:
+  push:
+    branches: ['update/awradna']
+
+jobs:
+  update_awradna:
+    name: Update أورادنا
+    steps:
+      - uses: eas/checkout
+      - name: Publish the update
+        run: |
+          npm ci --legacy-peer-deps
+          npx eas-cli@latest update --channel awradna --platform android --message "$(git log -1 --pretty=%s)" --non-interactive

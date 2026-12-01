@@ -16,6 +16,7 @@ import { refreshWidgets } from '../core/widgets';
 import { travelCheck } from '../core/location';
 import { pingDaily } from '../core/ping';
 import { reportError, startMonitor } from '../core/monitor';
+import { startOta } from '../core/ota';
 import { newId, setSharing, track } from '../core/track';
 import { usePalette } from '../theme';
 
@@ -41,6 +42,8 @@ function Shell() {
   const { ready, state, setSettings } = useStore();
   // anonymous help for improving the app: a count of opens and error reports (Settings turns it off)
   const opened = useRef(false);
+  // newer code and pages arrive by themselves
+  useEffect(() => { if (ready) startOta(); }, [ready]);
   useEffect(() => {
     if (!ready) return;
     const share = state.settings.share !== false;
